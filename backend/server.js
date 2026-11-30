@@ -12,12 +12,12 @@ app.use(cors())
 app.use(express.json())
 
 
-{/*app.get("/api/get", (req,res)=>{
+app.get("/api/get", (req,res)=>{
     res.status(200).json({
         success: true,
         meassage: "ok success"
     })
-})*/}
+})
 app.use("/api/users",userRoutes);
 
 app.listen(5001,()=>{
