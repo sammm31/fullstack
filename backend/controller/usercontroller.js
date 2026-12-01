@@ -1,5 +1,6 @@
 
 const User = require("../models/user");
+const  bcrypt =require("bcrypt");
 
 const registerUser = async (req, res) => {
     try {
@@ -20,11 +21,11 @@ const registerUser = async (req, res) => {
                 message: "User already exists"
             });
         }
-
+        const hashedpassword =await bcrypt.hash(password,10)
         const data = new User({
             name,
             email,
-            password,
+            password:hashedpassword,
             age
         });
 
@@ -37,6 +38,18 @@ const registerUser = async (req, res) => {
         });
 
     } catch (error) {
+        if(error.message ==="validationError"){
+        return res.status(400).json({
+            success:false,
+            message:error.message
+        })
+        }
+        if(error.code===11000){
+            return res.status(409).json({
+                success:false,
+                message:"email already exists"
+            })
+        }
         return res.status(500).json({
             success: false,
             message: "Registration failed",
@@ -65,8 +78,9 @@ const loginuser = async (req, res) => {
                 message: "No user found"
             });
         }
-
-        if (user.password !== password) {
+        const validpassword =await bcrypt.compare(password, user.password)
+        {/*if (user.password !== password)*/}
+        if(!validpassword) {
             return res.status(401).json({
                 success: false,
                 message: "Invalid password"

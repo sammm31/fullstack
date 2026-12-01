@@ -44,7 +44,7 @@ function Login() {
                 alert("Login successful");
 
                 navigate("/dashboard", {
-                    state: response.data.user
+                    state: response.data.data
                 });
             }
         }
