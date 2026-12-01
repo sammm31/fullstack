@@ -4,14 +4,14 @@ import API from "../components/api";
 
 function Dashboard() {
     const location = useLocation();
-    const[userdata, setUserdata] = useState("");
+    const[userdata, setUserdata] = useState([]);
     const[count,setCount]= useState(0);
     const[check,setCheck]=useState(false);
 
-    {/*function displaydata(){
+    function displaydata(){
         setUserdata(location.state);
         console.log(userdata)
-    }  */}
+    }  
     useEffect(()=>{
         console.log(count)
     },[check])
@@ -19,21 +19,38 @@ function Dashboard() {
     const checkendpoint =async()=>{
         const response = await API.get("api/get");
         console.log(response.data)
-    }
+    } 
+     useEffect(()=>{
+        const getdata=async()=>{
+            try{
+                const response = await API.get("/api/users/getusers")
+                if(response.data.success===true){
+                    setUserdata(response.data.data)
+                }else{
+                    console.log(response.data.message)
+                }
+            }catch(error){
+                console.error(error.response.data)
+            }
+        }
+        getdata()
+    },[])
 
     return ( 
         <>
            {/*} <button onClick={()=>setCount(count+1)}>button</button>
             <button onClick={()=>setCheck(true)}>button1</button>*/}
-            return ( 
+            
         <>
+
            
             <div>
+             
             <>{userdata.username} {userdata.password}</>
             <button onClick={checkendpoint}> Button</button>
             </div>
         </>
-     );
+     
         </>
      );
 }

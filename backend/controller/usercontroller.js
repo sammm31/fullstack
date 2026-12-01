@@ -106,6 +106,23 @@ const loginuser = async (req, res) => {
         });
     }
 };
+  const getUsers=async(req,res) =>{
+    try{
+        const users=await User.find() .select("-password")
+        res.status (200).json({
+            success:true,
+            message:"data fetched",
+            data:users
+        })
+
+        }
+        catch(error) {
+            res.status(500).json({
+                success:false,
+                message :error.message
+            })
+    }
+  }
 
 
-module.exports = { registerUser, loginuser };
+module.exports = { registerUser, loginuser ,getUsers};
