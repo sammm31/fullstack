@@ -16,6 +16,10 @@ name: { type:String,
     age: {type :Number,
           required :true,
           min:18
+    },
+    role :{ type:String,
+            default :"user"
+        
     }
     
 })
