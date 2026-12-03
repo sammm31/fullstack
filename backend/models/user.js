@@ -17,6 +17,7 @@ name: { type:String,
           required :true,
           min:18
     }
+    
 })
 
 module.exports = mongoose.model("User", userSchema);
