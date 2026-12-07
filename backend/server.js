@@ -11,6 +11,7 @@ connectDB();
 const userRoutes = require("./routes/userrouter");
 const authRoutes = require("./routes/authrouter");
 const errormiddleware = require("./middleware/errorhandlingmiddleware");
+const limiter = require("./middleware/ratelimitmiddleware");
 
 const app = express();
 
@@ -23,13 +24,31 @@ app.get("/api/get", (req, res) => {
         message: "ok success"
     });
 });
+const allowedorigins = [
+    "http://localhost:5173"
+];
 
+const corsOptions = {
+    origin: function (origin, callback) {
+        if (!origin || allowedorigins.includes(origin)) {
+            callback(null, true);
+        } else {
+            callback(new Error("Not allowed by CORS"));
+        }
+    },
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
+    allowedHeaders: ["Content-Type", "Authorization"]
+};
 
-app.use("/api/users", userRoutes);
+app.use(cors(corsOptions));
+app.use(express.json());
 
+app.use(limiter);
+app.use("/api/users",limiter, userRoutes);
+app.use("/api/auth",limiter, authRoutes);
 
-app.use("/api/auth", authRoutes);
 app.use(errormiddleware)
+
 
 app.listen(5001, () => {
     console.log("Server is running on port 5001");
