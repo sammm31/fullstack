@@ -20,6 +20,10 @@ name: { type:String,
     role :{ type:String,
             default :"user"
         
+    },
+    profilePhotoKey:{
+        type: String,
+        default :null
     }
     
 })
