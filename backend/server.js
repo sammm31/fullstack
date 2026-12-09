@@ -25,7 +25,8 @@ app.get("/api/get", (req, res) => {
     });
 });
 const allowedorigins = [
-    "http://localhost:5173"
+    "http://localhost:5173",
+   "https://fullstack-i5ym.vercel.app"
 ];
 
 const corsOptions = {
