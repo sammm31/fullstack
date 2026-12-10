@@ -10,8 +10,13 @@ const taskSchema=new mongoose.Schema({
     },
     status:{
         type:String,
-        enum:[pending,completed],
+        enum:["pending","completed"],
         default:"pending"
-    }
+    },
+    userId: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: "User",
+    required: true
+}
 })
 module.exports=mongoose.model("Tasks",taskSchema);

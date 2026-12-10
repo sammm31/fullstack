@@ -10,23 +10,16 @@ connectDB();
 
 const userRoutes = require("./routes/userrouter");
 const authRoutes = require("./routes/authrouter");
+const taskRoutes = require("./routes/taskrouter");
+
 const errormiddleware = require("./middleware/errorhandlingmiddleware");
 const limiter = require("./middleware/ratelimitmiddleware");
 
 const app = express();
 
-app.use(cors());
-app.use(express.json());
-
-app.get("/api/get", (req, res) => {
-    res.status(200).json({
-        success: true,
-        message: "ok success"
-    });
-});
 const allowedorigins = [
     "http://localhost:5173",
-   "https://fullstack-i5ym.vercel.app"
+    "https://fullstack-i5ym.vercel.app"
 ];
 
 const corsOptions = {
@@ -41,14 +34,28 @@ const corsOptions = {
     allowedHeaders: ["Content-Type", "Authorization"]
 };
 
+
 app.use(cors(corsOptions));
 app.use(express.json());
 
-app.use(limiter);
-app.use("/api/users",limiter, userRoutes);
-app.use("/api/auth",limiter, authRoutes);
 
-app.use(errormiddleware)
+app.get("/api/get", (req, res) => {
+    res.status(200).json({
+        success: true,
+        message: "ok success"
+    });
+});
+
+
+app.use(limiter);
+
+
+app.use("/api/users", userRoutes);
+app.use("/api/auth", authRoutes);
+app.use("/api/tasks", taskRoutes);
+
+
+app.use(errormiddleware);
 
 
 app.listen(5001, () => {
